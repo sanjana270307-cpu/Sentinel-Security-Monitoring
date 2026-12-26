@@ -49,7 +49,7 @@ def login_user(username, password):
     try:
         db = create_connection()
         cursor = db.cursor()
-        query = "SELECTuser_id,username,role,password_hash,(locked_until > NOW()),(locked_until IS NOT NULL AND locked_until <= NOW()) FROM users WHERE username = %s "
+        query = "SELECT user_id, username, role, password_hash, (locked_until > NOW()), (locked_until IS NOT NULL AND locked_until <= NOW()) FROM users WHERE username = %s "
         cursor.execute(query, (username,))
         row = cursor.fetchone()
 
